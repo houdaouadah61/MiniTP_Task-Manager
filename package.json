@@ -1,0 +1,20 @@
+{
+  "name": "minitp-task-manager",
+  "version": "1.0.0",
+  "description": "Task manager monorepo",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/link-shared.mjs",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:backend": "npm run dev --workspace=backend",
+    "build:shared": "npm run build --workspace=shared && node scripts/link-shared.mjs",
+    "build:backend": "npm run build:shared && npm run build --workspace=backend",
+    "build:frontend": "npm run build:shared && npm run build --workspace=frontend",
+    "build:all": "npm run build:shared && npm run build --workspace=backend && npm run build --workspace=frontend"
+  }
+}
